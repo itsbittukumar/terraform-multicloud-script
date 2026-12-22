@@ -1,0 +1,3 @@
+output "web_fqdn" {
+  value = azurerm_container_app.web.ingress[0].fqdn
+}

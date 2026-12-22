@@ -1,0 +1,5 @@
+# Copy this file to terraform.tfvars and edit the values
+name            = "preprod"
+region          = "ap-south-1"
+allowed_cidr    = "203.0.113.10/32" # replace with your public IP /32
+cspm_test       = false

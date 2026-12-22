@@ -1,0 +1,40 @@
+# ---- General
+name         = "sless"
+environment  = "pre-prod"
+region       = "ap-south-1"
+allowed_cidr = "203.0.113.10/32" # replace with your public IP /32
+cspm_test    = false
+
+# ---- Network
+vpc_cidr = "10.0.0.0/16"
+subnets = {
+  "public-0" = { tier = "public", cidr = "10.0.1.0/24", az = 0 }
+  "public-1" = { tier = "public", cidr = "10.0.2.0/24", az = 1 }
+  "web-0"    = { tier = "web", cidr = "10.0.11.0/24", az = 0 }
+  "app-0"    = { tier = "app", cidr = "10.0.21.0/24", az = 0 }
+  "app-1"    = { tier = "app", cidr = "10.0.22.0/24", az = 1 }
+  "db-0"     = { tier = "db", cidr = "10.0.31.0/24", az = 0 }
+  "db-1"     = { tier = "db", cidr = "10.0.32.0/24", az = 1 }
+}
+log_retention_days = 30
+
+# ---- Ports
+web_port          = 80
+app_port          = 8080
+db_port           = 5432
+health_check_path = "/health"
+
+# ---- Containers (ECS Fargate)
+use_demo_app = true # false = run your image's own command
+web_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+app_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+web_count    = 2
+app_count    = 2
+cpu          = 256
+memory       = 512
+
+# ---- Database
+db_engine_version        = "16"
+db_instance_class        = "db.t3.micro"
+db_storage_gb            = 20
+db_backup_retention_days = 1

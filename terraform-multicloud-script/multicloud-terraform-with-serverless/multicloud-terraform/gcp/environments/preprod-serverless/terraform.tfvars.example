@@ -1,0 +1,28 @@
+# ---- General
+name          = "sless"
+environment   = "pre-prod"
+project_id    = "my-test-project"
+region        = "asia-south1"
+zone          = "asia-south1-a"
+public_access = false # true = anyone on the internet can open the web URL
+
+# ---- Network
+web_subnet_cidr = "10.0.1.0/24"
+app_subnet_cidr = "10.0.2.0/24"
+
+# ---- Container ports (public URL is always HTTPS 443)
+web_port = 8080
+app_port = 8080
+
+# ---- Containers (Cloud Run)
+use_demo_app = true # false = run your image's own command
+web_image    = "python:3.12-slim"
+app_image    = "python:3.12-slim"
+web_count    = 1
+app_count    = 1
+cpu          = "1"
+memory       = "512Mi"
+
+# ---- Database
+db_version = "POSTGRES_16"
+db_tier    = "db-f1-micro"

@@ -1,0 +1,33 @@
+# ---- General
+name            = "sless"
+environment     = "pre-prod"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "centralindia"
+allowed_cidr    = "203.0.113.10/32" # replace with your public IP /32
+
+# ---- Network
+vnet_cidr                 = "10.0.0.0/16"
+web_subnet_cidr           = "10.0.1.0/24"
+app_subnet_cidr           = "10.0.2.0/24"
+db_subnet_cidr            = "10.0.3.0/24"
+containerapps_subnet_cidr = "10.0.4.0/23"
+log_retention_days        = 30
+
+# ---- Container ports (public URL is always HTTPS 443)
+web_port = 8080
+app_port = 8080
+
+# ---- Containers (Azure Container Apps)
+use_demo_app = true # false = run your image's own command
+web_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+app_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+web_count    = 2
+app_count    = 2
+cpu          = 0.25
+memory       = "0.5Gi"
+
+# ---- Database
+db_engine_version        = "16"
+db_sku_name              = "B_Standard_B1ms"
+db_storage_mb            = 32768
+db_backup_retention_days = 7

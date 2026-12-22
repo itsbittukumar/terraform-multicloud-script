@@ -1,0 +1,30 @@
+# ---- General
+name            = "preprod"
+environment     = "pre-prod"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "centralindia"
+allowed_cidr    = "203.0.113.10/32" # replace with your public IP /32
+cspm_test       = false
+
+# ---- Network
+vnet_cidr       = "10.0.0.0/16"
+web_subnet_cidr = "10.0.1.0/24"
+app_subnet_cidr = "10.0.2.0/24"
+db_subnet_cidr  = "10.0.3.0/24"
+
+# ---- Ports (DB is fixed at 5432 on Azure)
+web_port          = 80
+app_port          = 8080
+health_check_path = "/health"
+
+# ---- Compute
+web_count   = 2
+web_vm_size = "Standard_B2s"
+app_count   = 2
+app_vm_size = "Standard_B2s"
+
+# ---- Database
+db_engine_version        = "16"
+db_sku_name              = "B_Standard_B1ms"
+db_storage_mb            = 32768
+db_backup_retention_days = 7

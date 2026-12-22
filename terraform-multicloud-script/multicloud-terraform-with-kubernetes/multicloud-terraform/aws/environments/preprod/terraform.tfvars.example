@@ -1,0 +1,41 @@
+# Copy to terraform.tfvars. This is the only file you edit day to day.
+
+# ---- General
+name         = "preprod"
+environment  = "pre-prod"
+region       = "ap-south-1"
+allowed_cidr = "203.0.113.10/32" # replace with your public IP /32
+cspm_test    = false
+
+# ---- Network
+vpc_cidr = "10.0.0.0/16"
+
+subnets = {
+  "public-0" = { tier = "public", cidr = "10.0.1.0/24", az = 0 }
+  "public-1" = { tier = "public", cidr = "10.0.2.0/24", az = 1 } # ALB needs 2 AZs
+  "web-0"    = { tier = "web", cidr = "10.0.11.0/24", az = 0 }
+  "app-0"    = { tier = "app", cidr = "10.0.21.0/24", az = 0 }
+  "app-1"    = { tier = "app", cidr = "10.0.22.0/24", az = 1 } # internal ALB needs 2 AZs
+  "db-0"     = { tier = "db", cidr = "10.0.31.0/24", az = 0 }
+  "db-1"     = { tier = "db", cidr = "10.0.32.0/24", az = 1 } # RDS needs 2 AZs
+}
+
+flow_log_retention_days = 30
+
+# ---- Ports
+web_port          = 80
+app_port          = 8080
+db_port           = 5432
+health_check_path = "/health"
+
+# ---- Compute
+web_count         = 2
+web_instance_type = "t3.micro"
+app_count         = 2
+app_instance_type = "t3.micro"
+
+# ---- Database
+db_engine_version        = "16"
+db_instance_class        = "db.t3.micro"
+db_storage_gb            = 20
+db_backup_retention_days = 1

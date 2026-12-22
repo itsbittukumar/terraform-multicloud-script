@@ -1,0 +1,11 @@
+variable "name" { type = string }
+variable "location" { type = string }
+variable "resource_group_name" { type = string }
+variable "tags" { type = map(string) }
+variable "subnet_ids" { type = map(string) }
+variable "allowed_cidr" { type = string }
+variable "web_subnet_cidr" { type = string }
+variable "app_subnet_cidr" { type = string }
+variable "web_port" { type = number }
+variable "app_port" { type = number }
+variable "cspm_test" { type = bool }

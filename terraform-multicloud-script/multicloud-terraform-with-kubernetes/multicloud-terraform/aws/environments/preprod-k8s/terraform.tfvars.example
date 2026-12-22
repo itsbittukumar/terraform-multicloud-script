@@ -1,0 +1,43 @@
+# ---- General
+name         = "k8s"
+environment  = "pre-prod"
+region       = "ap-south-1"
+allowed_cidr = "203.0.113.10/32" # your public IP /32. Also limits the Kubernetes API, so use the IP you run Terraform from
+cspm_test    = false
+
+# ---- Network (nodes use private subnets; LB uses public subnets)
+vpc_cidr = "10.0.0.0/16"
+subnets = {
+  "public-0" = { tier = "public", cidr = "10.0.1.0/24", az = 0 }
+  "public-1" = { tier = "public", cidr = "10.0.2.0/24", az = 1 }
+  "nodes-0"  = { tier = "nodes", cidr = "10.0.16.0/22", az = 0 }
+  "nodes-1"  = { tier = "nodes", cidr = "10.0.20.0/22", az = 1 }
+  "db-0"     = { tier = "db", cidr = "10.0.31.0/24", az = 0 }
+  "db-1"     = { tier = "db", cidr = "10.0.32.0/24", az = 1 }
+}
+log_retention_days = 30
+
+# ---- Cluster (EKS)
+kubernetes_version = null # null = AWS default version
+node_instance_type = "t3.medium"
+node_count         = 2
+node_max_count     = 3
+
+# ---- Ports
+web_port          = 80
+app_port          = 8080 # must be 1024 or higher
+db_port           = 5432
+health_check_path = "/health"
+
+# ---- Workloads
+use_demo_app = true # false = run your image's own command
+web_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+app_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+web_replicas = 2
+app_replicas = 2
+
+# ---- Database
+db_engine_version        = "16"
+db_instance_class        = "db.t3.micro"
+db_storage_gb            = 20
+db_backup_retention_days = 1

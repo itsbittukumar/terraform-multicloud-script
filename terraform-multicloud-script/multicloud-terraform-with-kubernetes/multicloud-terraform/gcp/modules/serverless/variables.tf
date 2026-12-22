@@ -1,0 +1,15 @@
+variable "name" { type = string }
+variable "region" { type = string }
+variable "network_id" { type = string }
+variable "subnet_ids" { type = map(string) }
+variable "public_access" { type = bool }
+variable "command" { type = list(string) }
+variable "web_image" { type = string }
+variable "app_image" { type = string }
+variable "web_port" { type = number }
+variable "app_port" { type = number }
+variable "web_count" { type = number }
+variable "app_count" { type = number }
+variable "cpu" { type = string }
+variable "memory" { type = string }
+variable "db_host" { type = string }

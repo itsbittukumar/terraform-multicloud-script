@@ -1,0 +1,40 @@
+# ---- General
+name            = "k8s"
+environment     = "pre-prod"
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "centralindia"
+allowed_cidr    = "203.0.113.10/32" # your public IP /32. Also limits the Kubernetes API, so use the IP you run Terraform from
+cspm_test       = false
+
+# ---- Network
+vnet_cidr         = "10.0.0.0/16"
+nodes_subnet_cidr = "10.0.1.0/24"
+db_subnet_cidr    = "10.0.3.0/24"
+
+# Kubernetes internal ranges. Must not overlap vnet_cidr or each other.
+service_cidr   = "172.20.0.0/16"
+dns_service_ip = "172.20.0.10"
+pod_cidr       = "172.21.0.0/16"
+
+# ---- Cluster (AKS)
+kubernetes_version = null # null = Azure default version
+node_vm_size       = "Standard_B2s"
+node_count         = 2
+
+# ---- Ports (DB is fixed at 5432 on Azure)
+web_port          = 80
+app_port          = 8080 # must be 1024 or higher
+health_check_path = "/health"
+
+# ---- Workloads
+use_demo_app = true # false = run your image's own command
+web_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+app_image    = "public.ecr.aws/docker/library/python:3.12-slim"
+web_replicas = 2
+app_replicas = 2
+
+# ---- Database
+db_engine_version        = "16"
+db_sku_name              = "B_Standard_B1ms"
+db_storage_mb            = 32768
+db_backup_retention_days = 7

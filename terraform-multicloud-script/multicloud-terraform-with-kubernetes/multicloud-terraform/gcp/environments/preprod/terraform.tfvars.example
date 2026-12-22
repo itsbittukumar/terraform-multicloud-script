@@ -1,0 +1,27 @@
+# ---- General
+name         = "preprod"
+environment  = "pre-prod"
+project_id   = "my-test-project"
+region       = "asia-south1"
+zone         = "asia-south1-a"
+allowed_cidr = "203.0.113.10/32" # replace with your public IP /32
+cspm_test    = false
+
+# ---- Network
+web_subnet_cidr = "10.0.1.0/24"
+app_subnet_cidr = "10.0.2.0/24"
+
+# ---- Ports (DB is fixed at 5432 on Cloud SQL)
+web_port          = 80
+app_port          = 8080
+health_check_path = "/health"
+
+# ---- Compute
+web_count        = 2
+web_machine_type = "e2-small"
+app_count        = 2
+app_machine_type = "e2-small"
+
+# ---- Database
+db_version = "POSTGRES_16"
+db_tier    = "db-f1-micro"

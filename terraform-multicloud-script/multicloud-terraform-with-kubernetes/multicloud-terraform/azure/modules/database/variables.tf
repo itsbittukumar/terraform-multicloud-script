@@ -1,0 +1,10 @@
+variable "name" { type = string }
+variable "location" { type = string }
+variable "resource_group_name" { type = string }
+variable "tags" { type = map(string) }
+variable "vnet_id" { type = string }
+variable "subnet_id" { type = string }
+variable "engine_version" { type = string }
+variable "sku_name" { type = string }
+variable "storage_mb" { type = number }
+variable "backup_retention_days" { type = number }

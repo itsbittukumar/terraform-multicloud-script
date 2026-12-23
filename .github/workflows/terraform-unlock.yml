@@ -1,0 +1,46 @@
+name: Terraform State Unlock
+
+on:
+  workflow_dispatch:
+    inputs:
+      lock_id:
+        description: "Terraform Lock ID"
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: terraform-ec2-state
+  cancel-in-progress: false
+
+jobs:
+  unlock:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: terraform-ec2
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      - name: Force Unlock Terraform State
+        env:
+          LOCK_ID: ${{ inputs.lock_id }}
+        run: terraform force-unlock -force "$LOCK_ID"

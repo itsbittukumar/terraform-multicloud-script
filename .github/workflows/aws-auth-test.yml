@@ -9,17 +9,42 @@ permissions:
 
 jobs:
   aws-auth-test:
+    name: Test AWS OIDC Authentication
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Check GitHub OIDC Claims
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const token = await core.getIDToken('sts.amazonaws.com');
+
+            const payload = JSON.parse(
+              Buffer.from(
+                token.split('.')[1],
+                'base64url'
+              ).toString('utf8')
+            );
+
+            console.log('OIDC Issuer:', payload.iss);
+            console.log('OIDC Audience:', payload.aud);
+            console.log('OIDC Subject:', payload.sub);
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: us-west-2
+          role-session-name: GitHubActionsOIDCTest
 
       - name: Verify AWS Authentication
-        run: aws sts get-caller-identity
+        run: |
+          echo "Checking AWS authentication..."
+          aws sts get-caller-identity
+
+      - name: Authentication Successful
+        run: |
+          echo "GitHub Actions successfully authenticated with AWS!"
